@@ -1,0 +1,1635 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Галактическая Энциклопедия: Звёздные Войны | AI Чат</title>
+    <!-- Подключаем шрифт для красоты -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&family=Space+Mono&display=swap" rel="stylesheet">
+    <!-- Font Awesome для иконок -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* === ОСНОВНЫЕ СТИЛИ === */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            cursor: auto;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #0a0e1a;
+            color: #e0e0e0;
+            line-height: 1.6;
+            background-image: url('https://images.unsplash.com/photo-1506318137071-a8e063b4bec0?q=80&w=1970&auto=format&fit=crop');
+            background-attachment: fixed;
+            background-size: cover;
+            background-blend-mode: overlay;
+            overflow-x: hidden;
+        }
+
+        /* Полупрозрачный слой для читаемости текста */
+        .content-wrapper {
+            background-color: rgba(10, 14, 26, 0.85);
+            backdrop-filter: blur(3px);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* === АНИМАЦИИ === */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes fadeInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0% {
+                box-shadow: 0 0 5px #ffe81f;
+            }
+            50% {
+                box-shadow: 0 0 20px #ffe81f, 0 0 30px #ffdd00;
+            }
+            100% {
+                box-shadow: 0 0 5px #ffe81f;
+            }
+        }
+
+        @keyframes spinSlow {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Анимация для кнопки чата */
+        @keyframes chatPulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 232, 31, 0.7);
+            }
+            70% {
+                transform: scale(1.05);
+                box-shadow: 0 0 0 15px rgba(255, 232, 31, 0);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 232, 31, 0);
+            }
+        }
+
+        @keyframes floatWidget {
+            0% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-8px);
+            }
+            100% {
+                transform: translateY(0px);
+            }
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.85);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .animate-title {
+            animation: fadeInLeft 1s ease-out;
+        }
+
+        .character-card {
+            animation: fadeInUp 0.8s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .character-card:nth-child(1) { animation-delay: 0.1s; }
+        .character-card:nth-child(2) { animation-delay: 0.2s; }
+        .character-card:nth-child(3) { animation-delay: 0.3s; }
+        .character-card:nth-child(4) { animation-delay: 0.4s; }
+        .character-card:nth-child(5) { animation-delay: 0.5s; }
+        .character-card:nth-child(6) { animation-delay: 0.6s; }
+        .character-card:nth-child(7) { animation-delay: 0.7s; }
+        .character-card:nth-child(8) { animation-delay: 0.8s; }
+        .character-card:nth-child(9) { animation-delay: 0.9s; }
+        .character-card:nth-child(10) { animation-delay: 1.0s; }
+        .character-card:nth-child(11) { animation-delay: 1.1s; }
+        .character-card:nth-child(12) { animation-delay: 1.2s; }
+        .character-card:nth-child(13) { animation-delay: 1.3s; }
+        .character-card:nth-child(14) { animation-delay: 1.4s; }
+        .character-card:nth-child(15) { animation-delay: 1.5s; }
+        .character-card:nth-child(16) { animation-delay: 1.6s; }
+        .character-card:nth-child(17) { animation-delay: 1.7s; }
+        .character-card:nth-child(18) { animation-delay: 1.8s; }
+        .character-card:nth-child(19) { animation-delay: 1.9s; }
+        .character-card:nth-child(20) { animation-delay: 2.0s; }
+        .character-card:nth-child(21) { animation-delay: 2.1s; }
+        .character-card:nth-child(22) { animation-delay: 2.2s; }
+
+        .timeline-item {
+            animation: fadeInRight 1s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .timeline-item:nth-child(1) { animation-delay: 0.1s; }
+        .timeline-item:nth-child(2) { animation-delay: 0.2s; }
+        .timeline-item:nth-child(3) { animation-delay: 0.3s; }
+        .timeline-item:nth-child(4) { animation-delay: 0.4s; }
+        .timeline-item:nth-child(5) { animation-delay: 0.5s; }
+        .timeline-item:nth-child(6) { animation-delay: 0.6s; }
+        .timeline-item:nth-child(7) { animation-delay: 0.7s; }
+        .timeline-item:nth-child(8) { animation-delay: 0.8s; }
+        .timeline-item:nth-child(9) { animation-delay: 0.9s; }
+        .timeline-item:nth-child(10) { animation-delay: 1.0s; }
+        .timeline-item:nth-child(11) { animation-delay: 1.1s; }
+        .timeline-item:nth-child(12) { animation-delay: 1.2s; }
+        .timeline-item:nth-child(13) { animation-delay: 1.3s; }
+        .timeline-item:nth-child(14) { animation-delay: 1.4s; }
+        .timeline-item:nth-child(15) { animation-delay: 1.5s; }
+
+        .article-card {
+            animation: fadeInUp 1s ease-out;
+            animation-fill-mode: both;
+        }
+
+        .article-card:nth-child(1) { animation-delay: 0.1s; }
+        .article-card:nth-child(2) { animation-delay: 0.2s; }
+        .article-card:nth-child(3) { animation-delay: 0.3s; }
+        .article-card:nth-child(4) { animation-delay: 0.4s; }
+        .article-card:nth-child(5) { animation-delay: 0.5s; }
+        .article-card:nth-child(6) { animation-delay: 0.6s; }
+        .article-card:nth-child(7) { animation-delay: 0.7s; }
+        .article-card:nth-child(8) { animation-delay: 0.8s; }
+        .article-card:nth-child(9) { animation-delay: 0.9s; }
+
+        /* Анимация для логотипа */
+        .logo i {
+            animation: spinSlow 20s linear infinite;
+            display: inline-block;
+            color: #ffe81f;
+        }
+
+        /* Эффект пульсации для активного пункта меню */
+        .nav-link.active {
+            animation: pulseGlow 2s infinite;
+        }
+
+        /* === ШАПКА И НАВИГАЦИЯ === */
+        header {
+            background: linear-gradient(135deg, #000000 0%, #1a1f2f 100%);
+            padding: 20px 0;
+            border-bottom: 3px solid #ffe81f;
+            box-shadow: 0 4px 20px rgba(255, 232, 31, 0.2);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-family: 'Space Mono', monospace;
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .logo span {
+            color: #ffe81f;
+            text-shadow: 0 0 10px #ffdd00;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            padding: 8px 12px;
+            border-radius: 5px;
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        nav a:hover, nav a.active {
+            color: #ffe81f;
+            border-bottom-color: #ffe81f;
+        }
+
+        /* === СЕКЦИИ === */
+        .page-section {
+            display: none;
+            padding: 40px 0;
+        }
+
+        .page-section.active-section {
+            display: block;
+        }
+
+        h1 {
+            font-size: 2.8rem;
+            margin-bottom: 30px;
+            color: #ffe81f;
+            text-shadow: 0 0 15px rgba(255, 232, 31, 0.5);
+            border-left: 5px solid #ffe81f;
+            padding-left: 20px;
+        }
+
+        h2 {
+            font-size: 2rem;
+            margin: 30px 0 20px;
+            color: #ffffff;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            color: #ffe81f;
+            margin-bottom: 10px;
+        }
+
+        /* === ГАЛЕРЕЯ ПЕРСОНАЖЕЙ === */
+        .character-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .character-card {
+            background: rgba(20, 25, 40, 0.9);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #3a4055;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            backdrop-filter: blur(5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .character-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 232, 31, 0.2), transparent);
+            transition: left 0.5s;
+            z-index: 1;
+        }
+
+        .character-card:hover::before {
+            left: 100%;
+        }
+
+        .character-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 30px rgba(255, 232, 31, 0.3);
+            border-color: #ffe81f;
+        }
+
+        .character-img {
+            width: 100%;
+            height: 450px; /* Увеличено для отображения в полный рост */
+            object-fit: cover;
+            object-position: center top; /* Фокусируемся на верхней части для лучшего отображения лиц */
+            border-bottom: 2px solid #ffe81f;
+            transition: transform 0.5s;
+        }
+
+        .character-card:hover .character-img {
+            transform: scale(1.05);
+        }
+
+        .character-info {
+            padding: 20px;
+            position: relative;
+            z-index: 2;
+            background: rgba(20, 25, 40, 0.95);
+        }
+
+        .character-info h3 {
+            margin-bottom: 10px;
+            transition: color 0.3s;
+        }
+
+        .character-card:hover .character-info h3 {
+            color: #ffffff;
+            text-shadow: 0 0 10px #ffe81f;
+        }
+
+        .character-info p {
+            color: #b0b7d0;
+            font-size: 0.95rem;
+        }
+
+        .character-role {
+            display: inline-block;
+            background: #ffe81f;
+            color: #000;
+            font-size: 0.8rem;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        /* === ХРОНОЛОГИЯ === */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #ffe81f, #4a4e69, #ffe81f);
+            border-radius: 2px;
+            animation: pulseGlow 3s infinite;
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-right: auto;
+            margin-left: 50%;
+            text-align: left;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-left: auto;
+            margin-right: 50%;
+            text-align: right;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 20px;
+            height: 20px;
+            background-color: #ffe81f;
+            border: 4px solid #0a0e1a;
+            border-radius: 50%;
+            z-index: 2;
+            box-shadow: 0 0 20px #ffdd00;
+            transition: all 0.3s;
+            animation: pulseGlow 2s infinite;
+        }
+
+        .timeline-dot:hover {
+            transform: translateX(-50%) scale(1.5);
+            background-color: #ffffff;
+        }
+
+        .timeline-content {
+            width: 45%;
+            background: rgba(10, 14, 26, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid #3a4055;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 232, 31, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .timeline-content:hover::before {
+            left: 100%;
+        }
+
+        .timeline-content:hover {
+            border-color: #ffe81f;
+            background: rgba(20, 25, 45, 0.95);
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px rgba(255, 232, 31, 0.2);
+        }
+
+        .timeline-content h4 {
+            color: #ffe81f;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+
+        .timeline-content .episode-badge {
+            display: inline-block;
+            background: #ffe81f;
+            color: #000;
+            font-weight: bold;
+            padding: 3px 10px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+            transition: all 0.3s;
+        }
+
+        /* === МОДАЛЬНОЕ ОКНО ДЛЯ ПЕРЕСКАЗА === */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.9);
+            backdrop-filter: blur(10px);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: linear-gradient(145deg, #1a1f2f, #0a0e1a);
+            border: 3px solid #ffe81f;
+            border-radius: 20px;
+            padding: 40px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+            position: relative;
+            animation: fadeInUp 0.5s;
+            box-shadow: 0 0 50px rgba(255, 232, 31, 0.3);
+        }
+
+        .modal-content::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        .modal-content::-webkit-scrollbar-track {
+            background: #1a1f2f;
+        }
+
+        .modal-content::-webkit-scrollbar-thumb {
+            background: #ffe81f;
+            border-radius: 5px;
+        }
+
+        .close-modal {
+            position: absolute;
+            right: 20px;
+            top: 20px;
+            color: #ffe81f;
+            font-size: 2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            background: rgba(0,0,0,0.5);
+        }
+
+        .close-modal:hover {
+            transform: rotate(90deg);
+            color: #ffffff;
+            background: #ffe81f;
+        }
+
+        .modal-title {
+            color: #ffe81f;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #ffe81f;
+            padding-bottom: 10px;
+        }
+
+        .modal-subtitle {
+            color: #ffffff;
+            font-size: 1.2rem;
+            margin-bottom: 15px;
+        }
+
+        .modal-description {
+            color: #b0b7d0;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+
+        .modal-info {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid #3a4055;
+        }
+
+        .modal-info-item {
+            background: rgba(255, 232, 31, 0.1);
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid #3a4055;
+        }
+
+        .modal-info-item strong {
+            color: #ffe81f;
+            display: block;
+            margin-bottom: 5px;
+        }
+
+        /* === ПЛАНЕТЫ === */
+        .articles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+        }
+
+        .article-card {
+            background: rgba(20, 25, 40, 0.8);
+            border-radius: 10px;
+            padding: 25px;
+            border: 1px solid #3a4055;
+            backdrop-filter: blur(5px);
+            transition: all 0.4s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .article-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 232, 31, 0.1), transparent);
+            transition: left 0.5s;
+        }
+
+        .article-card:hover::before {
+            left: 100%;
+        }
+
+        .article-card:hover {
+            border-color: #ffe81f;
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 15px 30px rgba(255, 232, 31, 0.15);
+        }
+
+        .article-icon {
+            font-size: 3rem;
+            color: #ffe81f;
+            margin-bottom: 15px;
+            transition: all 0.3s;
+        }
+
+        .article-card:hover .article-icon {
+            transform: rotate(360deg);
+            color: #ffffff;
+        }
+
+        .article-card p {
+            color: #b0b7d0;
+        }
+
+        /* Кнопка "Показать больше" */
+        .show-more-btn {
+            background: transparent;
+            border: 2px solid #ffe81f;
+            color: #ffe81f;
+            padding: 10px 30px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 30px auto;
+            display: block;
+            transition: all 0.3s;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .show-more-btn:hover {
+            background: #ffe81f;
+            color: #000;
+            transform: scale(1.05);
+            box-shadow: 0 0 20px #ffe81f;
+        }
+
+        .hidden-card {
+            display: none;
+        }
+
+        /* === ФУТЕР === */
+        footer {
+            background: #000000;
+            padding: 30px 0;
+            margin-top: 60px;
+            border-top: 1px solid #ffe81f;
+            text-align: center;
+            color: #666;
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,232,31,0.1) 0%, transparent 70%);
+            animation: spinSlow 30s linear infinite;
+        }
+
+        footer .container {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* === ВИДЖЕТ ЧАТА С НЕЙРОСЕТЬЮ (ПРАВЫЙ НИЖНИЙ УГОЛ) === */
+        .ai-chat-widget {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 1500;
+            font-family: 'Roboto', sans-serif;
+        }
+
+        .chat-toggle-btn {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, #000000, #1f2a3a);
+            border-radius: 50%;
+            border: 2px solid #ffe81f;
+            color: #ffe81f;
+            font-size: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5), 0 0 15px rgba(255, 232, 31, 0.3);
+            backdrop-filter: blur(8px);
+            animation: floatWidget 3s ease-in-out infinite, chatPulse 2s infinite;
+            position: relative;
+        }
+
+        .chat-toggle-btn:hover {
+            transform: scale(1.1) rotate(5deg);
+            background: linear-gradient(135deg, #1f2a3a, #000000);
+            border-color: #ffffff;
+            color: #ffffff;
+            box-shadow: 0 0 25px #ffe81f;
+            animation: none;
+        }
+
+        .chat-panel {
+            position: absolute;
+            bottom: 85px;
+            right: 0;
+            width: 340px;
+            max-width: calc(100vw - 40px);
+            background: rgba(10, 14, 26, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 232, 31, 0.6);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.6), 0 0 0 2px rgba(255, 232, 31, 0.2);
+            overflow: hidden;
+            transition: all 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-origin: bottom right;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.85);
+            pointer-events: none;
+        }
+
+        .chat-panel.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+            pointer-events: all;
+            animation: fadeInScale 0.3s ease-out;
+        }
+
+        .chat-header {
+            background: linear-gradient(95deg, #000000, #1a1f2e);
+            padding: 16px 20px;
+            border-bottom: 2px solid #ffe81f;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chat-header i {
+            font-size: 28px;
+            color: #ffe81f;
+            animation: spinSlow 8s linear infinite;
+        }
+
+        .chat-header h4 {
+            margin: 0;
+            font-size: 1.2rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: #ffe81f;
+            text-shadow: 0 0 5px rgba(255,232,31,0.5);
+        }
+
+        .chat-header p {
+            margin: 0;
+            font-size: 0.7rem;
+            color: #aaa;
+        }
+
+        .chat-body {
+            padding: 20px;
+            min-height: 180px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .ai-message {
+            background: rgba(255, 232, 31, 0.12);
+            border-left: 4px solid #ffe81f;
+            padding: 12px;
+            border-radius: 16px;
+            font-size: 0.9rem;
+            color: #e6e9f0;
+            line-height: 1.5;
+        }
+
+        .ai-message i {
+            color: #ffe81f;
+            margin-right: 8px;
+        }
+
+        .chat-placeholder {
+            background: rgba(255,255,245,0.05);
+            border-radius: 12px;
+            padding: 12px;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #b9c2db;
+            border: 1px dashed #ffe81f;
+        }
+
+        .chat-footer {
+            padding: 15px 20px 20px;
+            border-top: 1px solid rgba(255,232,31,0.3);
+            font-size: 0.75rem;
+            text-align: center;
+            color: #8f9bb5;
+        }
+
+        .badge-ai {
+            background: #ffe81f20;
+            border-radius: 50px;
+            padding: 5px 10px;
+            display: inline-block;
+            font-weight: bold;
+            color: #ffe81f;
+        }
+
+        /* === АДАПТАЦИЯ === */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav ul {
+                justify-content: center;
+                gap: 10px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content,
+            .timeline-item:nth-child(even) .timeline-content {
+                width: calc(100% - 60px);
+                margin-left: 60px !important;
+                text-align: left;
+            }
+
+            .timeline-dot {
+                left: 30px;
+            }
+
+            .modal-content {
+                padding: 20px;
+            }
+
+            .modal-title {
+                font-size: 1.5rem;
+            }
+
+            .modal-info {
+                grid-template-columns: 1fr;
+            }
+
+            .chat-panel {
+                width: 300px;
+                right: 0;
+            }
+
+            .ai-chat-widget {
+                bottom: 20px;
+                right: 20px;
+            }
+
+            .chat-toggle-btn {
+                width: 55px;
+                height: 55px;
+                font-size: 26px;
+            }
+
+            /* Адаптация высоты карточек на мобильных */
+            .character-img {
+                height: 350px;
+            }
+
+            .character-grid {
+                grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+                gap: 20px;
+            }
+        }
+
+        /* Для больших экранов */
+        @media (min-width: 1600px) {
+            .character-img {
+                height: 550px;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="content-wrapper">
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <i class="fas fa-jedi"></i>
+                <span>STAR</span> WARS <span>Энциклопедия</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" data-section="heroes" class="nav-link active">Герои</a></li>
+                    <li><a href="#" data-section="timeline" class="nav-link">Хронология</a></li>
+                    <li><a href="#" data-section="planets" class="nav-link">Планеты</a>
+                    <!-- Добавьте в навигацию на главной странице -->
+                    <li><a href="space-3d" target="_blank">3D Космос</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- СЕКЦИЯ 1: ГАЛЕРЕЯ ПЕРСОНАЖЕЙ с ЛОКАЛЬНЫМИ ИЗОБРАЖЕНИЯМИ -->
+        <section id="heroes" class="page-section active-section">
+            <h1 class="animate-title">Легендарные персонажи</h1>
+            <div class="character-grid" id="characterGrid">
+                <!-- Люк Скайуокер -->
+                <div class="character-card">
+                    <img class="character-img" src="/static/images/characters/luke-skywalker.jpg" alt="Люк Скайуокер" onerror="this.src='https://via.placeholder.com/300x450?text=Luke+Skywalker'">
+                    <div class="character-info">
+                        <span class="character-role">Джедай</span>
+                        <h3>Люк Скайуокер</h3>
+                        <p>Сын Энакина. Последняя надежда Альянса. Уничтожил первую Звезду Смерти.</p>
+                    </div>
+                </div>
+                <!-- Дарт Вейдер -->
+                <div class="character-card">
+                    <img class="character-img" src="/static/images/characters/darth-vader.jpg" alt="Дарт Вейдер" onerror="this.src='https://via.placeholder.com/300x450?text=Darth+Vader'">
+                    <div class="character-info">
+                        <span class="character-role">Лорд Ситхов</span>
+                        <h3>Дарт Вейдер</h3>
+                        <p>Энакин Скайуокер, павший во тьму. Самый страшный человек в галактике.</p>
+                    </div>
+                </div>
+                <!-- Принцесса Лея -->
+                <div class="character-card">
+                    <img class="character-img" src="/static/images/characters/leia-organa.jpg" alt="Лея Органа" onerror="this.src='https://via.placeholder.com/300x450?text=Leia+Organa'">
+                    <div class="character-info">
+                        <span class="character-role">Принцесса / Генерал</span>
+                        <h3>Лея Органа</h3>
+                        <p>Лидер повстанцев, сенатор. Сестра Люка, мать Кайло Рена.</p>
+                    </div>
+                </div>
+                <!-- C-3PO -->
+                <div class="character-card">
+                    <img class="character-img" src="/static/images/characters/c-3po.jpg" alt="C-3PO" onerror="this.src='https://via.placeholder.com/300x450?text=C-3PO'">
+                    <div class="character-info">
+                        <span class="character-role">Протокольный дроид</span>
+                        <h3>C-3PO</h3>
+                        <p>Дроид-переводчик, знает 6 миллионов языков. Вечно ворчит на R2-D2.</p>
+                    </div>
+                </div>
+                <!-- R2-D2 -->
+                <div class="character-card">
+                    <img class="character-img" src="/static/images/characters/r2-d2.jpg" alt="R2-D2" onerror="this.src='https://via.placeholder.com/300x450?text=R2-D2'">
+                    <div class="character-info">
+                        <span class="character-role">Астродроид</span>
+                        <h3>R2-D2</h3>
+                        <p>Маленький герой, спасающий галактику. Хранитель секретов.</p>
+                    </div>
+                </div>
+                <!-- Оби-Ван Кеноби -->
+                <div class="character-card">
+                    <img class="character-img" src="/static/images/characters/obi-wan-kenobi.jpg" alt="Оби-Ван Кеноби" onerror="this.src='https://via.placeholder.com/300x450?text=Obi-Wan+Kenobi'">
+                    <div class="character-info">
+                        <span class="character-role">Мастер-джедай</span>
+                        <h3>Оби-Ван Кеноби</h3>
+                        <p>Учитель Энакина и Люка. Хранитель пути джедая.</p>
+                    </div>
+                </div>
+                <!-- Чубакка -->
+                <div class="character-card">
+                    <img class="character-img" src="/static/images/characters/chewbacca.jpg" alt="Чубакка" onerror="this.src='https://via.placeholder.com/300x450?text=Chewbacca'">
+                    <div class="character-info">
+                        <span class="character-role">Вуки / Второй пилот</span>
+                        <h3>Чубакка</h3>
+                        <p>Лучший друг Хана Соло. Вырывает руки тем, кто надоедает.</p>
+                    </div>
+                </div>
+                <!-- Йода -->
+                <div class="character-card">
+                    <img class="character-img" src="/static/images/characters/yoda.jpg" alt="Йода" onerror="this.src='https://via.placeholder.com/300x450?text=Yoda'">
+                    <div class="character-info">
+                        <span class="character-role">Гранд-мастер джедай</span>
+                        <h3>Йода</h3>
+                        <p>Мудрейший из джедаев. Маленький, но сильный Силой.</p>
+                    </div>
+                </div>
+                <!-- Палпатин -->
+                <div class="character-card">
+                    <img class="character-img" src="/static/images/characters/palpatine.jpg" alt="Палпатин" onerror="this.src='https://via.placeholder.com/300x450?text=Palpatine'">
+                    <div class="character-info">
+                        <span class="character-role">Император / Ситх</span>
+                        <h3>Палпатин</h3>
+                        <p>Дарт Сидиус. Хитрый политик, уничтоживший джедаев изнутри.</p>
+                    </div>
+                </div>
+                <!-- Хан Соло -->
+                <div class="character-card">
+                    <img class="character-img" src="/static/images/characters/han-solo.jpg" alt="Хан Соло" onerror="this.src='https://via.placeholder.com/300x450?text=Han+Solo'">
+                    <div class="character-info">
+                        <span class="character-role">Контрабандист</span>
+                        <h3>Хан Соло</h3>
+                        <p>Капитан Сокола Тысячелетия. Стреляет первым.</p>
+                    </div>
+                </div>
+                <!-- Лэндо Калриссиан -->
+                <div class="character-card">
+                    <img class="character-img" src="/static/images/characters/lando-calrissian.jpg" alt="Лэндо Калриссиан" onerror="this.src='https://via.placeholder.com/300x450?text=Lando+Calrissian'">
+                    <div class="character-info">
+                        <span class="character-role">Администратор / Генерал</span>
+                        <h3>Лэндо Калриссиан</h3>
+                        <p>Владелец Облачного города. Друг и соперник Хана.</p>
+                    </div>
+                </div>
+                <!-- Боба Фетт -->
+                <div class="character-card">
+                    <img class="character-img" src="/static/images/characters/boba-fett.jpg" alt="Боба Фетт" onerror="this.src='https://via.placeholder.com/300x450?text=Boba+Fett'">
+                    <div class="character-info">
+                        <span class="character-role">Охотник за головами</span>
+                        <h3>Боба Фетт</h3>
+                        <p>Мандалорец в броне. Самый опасный охотник галактики.</p>
+                    </div>
+                </div>
+                <!-- Энакин Скайуокер -->
+                <div class="character-card">
+                    <img class="character-img" src="/static/images/characters/anakin-skywalker.jpg" alt="Энакин Скайуокер" onerror="this.src='https://via.placeholder.com/300x450?text=Anakin+Skywalker'">
+                    <div class="character-info">
+                        <span class="character-role">Избранный</span>
+                        <h3>Энакин Скайуокер</h3>
+                        <p>Юный джедай, которому суждено принести равновесие.</p>
+                    </div>
+                </div>
+                <!-- Падме Амидала -->
+                <div class="character-card">
+                    <img class="character-img" src="/static/images/characters/padme-amidala.jpg" alt="Падме Амидала" onerror="this.src='https://via.placeholder.com/300x450?text=Padme+Amidala'">
+                    <div class="character-info">
+                        <span class="character-role">Сенатор / Королева</span>
+                        <h3>Падме Амидала</h3>
+                        <p>Королева Набу, сенатор. Любовь Энакина.</p>
+                    </div>
+                </div>
+                <!-- Мандалорец -->
+                <div class="character-card">
+                    <img class="character-img" src="/static/images/characters/din-djarin.jpg" alt="Мандалорец" onerror="this.src='https://via.placeholder.com/300x450?text=Din+Djarin'">
+                    <div class="character-info">
+                        <span class="character-role">Охотник за головами</span>
+                        <h3>Дин Джарин</h3>
+                        <p>Мандалорец, путешествующий с Грогу. Хранитель Пути.</p>
+                    </div>
+                </div>
+                <!-- Грогу -->
+                <div class="character-card">
+                    <img class="character-img" src="/static/images/characters/grogu.jpg" alt="Грогу" onerror="this.src='https://via.placeholder.com/300x450?text=Grogu'">
+                    <div class="character-info">
+                        <span class="character-role">Малыш</span>
+                        <h3>Грогу</h3>
+                        <p>Ребёнок той же расы, что и Йода. Сильный в Силе.</p>
+                    </div>
+                </div>
+                <!-- Рей -->
+                <div class="character-card">
+                    <img class="character-img" src="/static/images/characters/rey.jpg" alt="Рей" onerror="this.src='https://via.placeholder.com/300x450?text=Rey'">
+                    <div class="character-info">
+                        <span class="character-role">Джедай</span>
+                        <h3>Рей</h3>
+                        <p>Мусорщица с Джакку, ставшая последней джедаем.</p>
+                    </div>
+                </div>
+                <!-- Кайло Рен -->
+                <div class="character-card">
+                    <img class="character-img" src="/static/images/characters/kylo-ren.jpg" alt="Кайло Рен" onerror="this.src='https://via.placeholder.com/300x450?text=Kylo+Ren'">
+                    <div class="character-info">
+                        <span class="character-role">Верховный лидер</span>
+                        <h3>Кайло Рен</h3>
+                        <p>Бен Соло, внук Дарта Вейдера. Разрываемый тьмой и светом.</p>
+                    </div>
+                </div>
+                <!-- Финн -->
+                <div class="character-card">
+                    <img class="character-img" src="/static/images/characters/finn.jpg" alt="Финн" onerror="this.src='https://via.placeholder.com/300x450?text=Finn'">
+                    <div class="character-info">
+                        <span class="character-role">Боец Сопротивления</span>
+                        <h3>Финн</h3>
+                        <p>Бывший штурмовик, перешедший на сторону Сопротивления.</p>
+                    </div>
+                </div>
+                <!-- По Дэмерон -->
+                <div class="character-card">
+                    <img class="character-img" src="/static/images/characters/poe-dameron.jpg" alt="По Дэмерон" onerror="this.src='https://via.placeholder.com/300x450?text=Poe+Dameron'">
+                    <div class="character-info">
+                        <span class="character-role">Пилот Сопротивления</span>
+                        <h3>По Дэмерон</h3>
+                        <p>Лучший пилот Сопротивления. Командир эскадрильи.</p>
+                    </div>
+                </div>
+                <!-- Капитан Фазма (скрыта) -->
+                <div class="character-card hidden-card">
+                    <img class="character-img" src="/static/images/characters/captain-phasma.jpg" alt="Капитан Фазма" onerror="this.src='https://via.placeholder.com/300x450?text=Captain+Phasma'">
+                    <div class="character-info">
+                        <span class="character-role">Командир штурмовиков</span>
+                        <h3>Капитан Фазма</h3>
+                        <p>Командир штурмовиков Первого Ордена в блестящей броне.</p>
+                    </div>
+                </div>
+                <!-- Сноук (скрыт) -->
+                <div class="character-card hidden-card">
+                    <img class="character-img" src="/static/images/characters/snoke.jpg" alt="Верховный лидер Сноук" onerror="this.src='https://via.placeholder.com/300x450?text=Snoke'">
+                    <div class="character-info">
+                        <span class="character-role">Тёмный пользователь Силы</span>
+                        <h3>Сноук</h3>
+                        <p>Верховный лидер Первого Ордена. Учитель Кайло Рена.</p>
+                    </div>
+                </div>
+            </div>
+            <button class="show-more-btn" id="showMoreBtn">
+                <i class="fas fa-chevron-down"></i> Показать ещё персонажей
+            </button>
+        </section>
+
+        <!-- СЕКЦИЯ 2: ХРОНОЛОГИЯ -->
+        <section id="timeline" class="page-section">
+            <h1 class="animate-title">Хронология Галактики</h1>
+            <p style="margin-bottom: 30px; color: #ffe81f; font-size: 1.2rem;">
+                <i class="fas fa-info-circle"></i> Нажмите на любой эпизод, чтобы увидеть подробный пересказ
+            </p>
+            <div class="timeline" id="timelineContainer">
+                <!-- Эпизод I -->
+                <div class="timeline-item" data-episode="1">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="episode-badge">Эпизод I</span>
+                        <h4>Скрытая угроза</h4>
+                        <p>1999 · 32 ДБЯ<br>Обнаружение Энакина</p>
+                    </div>
+                </div>
+                <!-- Эпизод II -->
+                <div class="timeline-item" data-episode="2">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="episode-badge">Эпизод II</span>
+                        <h4>Атака клонов</h4>
+                        <p>2002 · 22 ДБЯ<br>Начало Войн Клонов</p>
+                    </div>
+                </div>
+                <!-- Войны Клонов -->
+                <div class="timeline-item" data-episode="clonewars">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="episode-badge">Войны Клонов</span>
+                        <h4>The Clone Wars</h4>
+                        <p>2008-2020 · 22-19 ДБЯ<br>Мультсериал</p>
+                    </div>
+                </div>
+                <!-- Эпизод III -->
+                <div class="timeline-item" data-episode="3">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="episode-badge">Эпизод III</span>
+                        <h4>Месть ситхов</h4>
+                        <p>2005 · 19 ДБЯ<br>Падение джедаев</p>
+                    </div>
+                </div>
+                <!-- Эпизод IV -->
+                <div class="timeline-item" data-episode="4">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="episode-badge">Эпизод IV</span>
+                        <h4>Новая надежда</h4>
+                        <p>1977 · 0 ПБЯ<br>Спасение принцессы</p>
+                    </div>
+                </div>
+                <!-- Эпизод V -->
+                <div class="timeline-item" data-episode="5">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="episode-badge">Эпизод V</span>
+                        <h4>Империя наносит ответный удар</h4>
+                        <p>1980 · 3 ПБЯ<br>"Я твой отец"</p>
+                    </div>
+                </div>
+                <!-- Эпизод VI -->
+                <div class="timeline-item" data-episode="6">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="episode-badge">Эпизод VI</span>
+                        <h4>Возвращение джедая</h4>
+                        <p>1983 · 4 ПБЯ<br>Гибель Империи</p>
+                    </div>
+                </div>
+                <!-- Мандалорец -->
+                <div class="timeline-item" data-episode="mandalorian">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="episode-badge">Мандалорец</span>
+                        <h4>The Mandalorian</h4>
+                        <p>2019-2023 · 9 ПБЯ<br>Путь с Грогу</p>
+                    </div>
+                </div>
+                <!-- Эпизод VII -->
+                <div class="timeline-item" data-episode="7">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="episode-badge">Эпизод VII</span>
+                        <h4>Пробуждение силы</h4>
+                        <p>2015 · 34 ПБЯ<br>Поиски Люка</p>
+                    </div>
+                </div>
+                <!-- Эпизод VIII -->
+                <div class="timeline-item" data-episode="8">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="episode-badge">Эпизод VIII</span>
+                        <h4>Последние джедаи</h4>
+                        <p>2017 · 34 ПБЯ<br>Уроки Люка</p>
+                    </div>
+                </div>
+                <!-- Эпизод IX -->
+                <div class="timeline-item" data-episode="9">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <span class="episode-badge">Эпизод IX</span>
+                        <h4>Скайуокер. Восход</h4>
+                        <p>2019 · 35 ПБЯ<br>Финал саги</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- СЕКЦИЯ 3: ПЛАНЕТЫ -->
+        <section id="planets" class="page-section">
+            <h1 class="animate-title">Планеты и миры</h1>
+            <div class="articles-grid">
+                <div class="article-card">
+                    <div class="article-icon"><i class="fas fa-globe"></i></div>
+                    <h3>Татуин</h3>
+                    <p>Пустынная планета с двумя солнцами. Родина Энакина и Люка Скайуокеров. Здесь правят хатты и обитают владыки преступного мира.</p>
+                </div>
+                <div class="article-card">
+                    <div class="article-icon"><i class="fas fa-cloud-sun"></i></div>
+                    <h3>Беспин</h3>
+                    <p>Газовый гигант. Знаменит Облачным городом Лэндо Калриссиана. Место знаменитой дуэли Вейдера и Люка.</p>
+                </div>
+                <div class="article-card">
+                    <div class="article-icon"><i class="fas fa-city"></i></div>
+                    <h3>Корусант</h3>
+                    <p>Планета-город, центр Галактической Республики и Империи. Здесь заседает Сенат и храм джедаев.</p>
+                </div>
+                <div class="article-card">
+                    <div class="article-icon"><i class="fas fa-tree"></i></div>
+                    <h3>Эндор</h3>
+                    <p>Лесная луна, дом для эвоков. Место решающей битвы, где была уничтожена вторая Звезда Смерти.</p>
+                </div>
+                <div class="article-card">
+                    <div class="article-icon"><i class="fas fa-water"></i></div>
+                    <h3>Камино</h3>
+                    <p>Океаническая планета, скрытая от глаз. Именно здесь создавалась армия клонов для Республики.</p>
+                </div>
+                <div class="article-card">
+                    <div class="article-icon"><i class="fas fa-volcano"></i></div>
+                    <h3>Мустафар</h3>
+                    <p>Вулканический мир. Роковое место дуэли Оби-Вана и Энакина, где тот превратился в Дарта Вейдера.</p>
+                </div>
+                <div class="article-card">
+                    <div class="article-icon"><i class="fas fa-snowflake"></i></div>
+                    <h3>Хот</h3>
+                    <p>Ледяная планета, где повстанцы создали свою базу. Место грандиозной битвы с Империей.</p>
+                </div>
+                <div class="article-card">
+                    <div class="article-icon"><i class="fas fa-skull"></i></div>
+                    <h3>Дагоба</h3>
+                    <p>Болотистая планета, где скрывался Йода после падения джедаев. Здесь Люк прошел обучение.</p>
+                </div>
+                <div class="article-card">
+                    <div class="article-icon"><i class="fas fa-ring"></i></div>
+                    <h3>Набу</h3>
+                    <p>Зеленая планета, родина Падме Амидалы. Богатая природа и подводное королевство гунганов.</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p><i class="fas fa-jedi"></i> Да пребудет с тобой Сила! <i class="fas fa-jedi"></i></p>
+            <p>Фанатский сайт по вселенной Звёздных Войн. Все права принадлежат Lucasfilm.</p>
+        </div>
+    </footer>
+</div>
+
+<!-- МОДАЛЬНОЕ ОКНО ДЛЯ ПЕРЕСКАЗА -->
+<div class="modal" id="episodeModal">
+    <div class="modal-content">
+        <span class="close-modal" id="closeModal">&times;</span>
+        <h2 class="modal-title" id="modalTitle">Эпизод</h2>
+        <div class="modal-subtitle" id="modalSubtitle"></div>
+        <div class="modal-description" id="modalDescription"></div>
+        <div class="modal-info" id="modalInfo"></div>
+    </div>
+</div>
+
+<!-- === ВИДЖЕТ ЧАТА С НЕЙРОСЕТЬЮ === -->
+<div class="ai-chat-widget" id="aiChatWidget">
+    <div class="chat-toggle-btn" id="chatToggleBtn">
+        <i class="fas fa-robot"></i>
+    </div>
+    <div class="chat-panel" id="chatPanel">
+        <div class="chat-header">
+            <i class="fas fa-jedi-order"></i>
+            <div>
+                <h4>Галактический AI</h4>
+                <p>нейросеть · скоро подключится</p>
+            </div>
+        </div>
+        <div class="chat-body">
+            <div class="ai-message">
+                <i class="fas fa-comment-dots"></i> Приветствую, путник! Я — голографический ассистент. Здесь будет нейросеть, способная отвечать на вопросы о вселенной Star Wars.
+            </div>
+            <div class="chat-placeholder">
+                <i class="fas fa-cogs"></i> <span class="badge-ai">⚡ Искусственный интеллект</span><br>
+                ✨ В ближайшем обновлении здесь появится полноценный диалог с AI-помощником. Готовь вопросы про Силу!
+            </div>
+        </div>
+        <div class="chat-footer">
+            <i class="fas fa-microchip"></i> Интерфейс для нейросети | Режим ожидания
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    // 1. Переключение секций
+    const navLinks = document.querySelectorAll('.nav-link');
+    const sections = document.querySelectorAll('.page-section');
+
+    function switchSection(sectionId) {
+        sections.forEach(section => {
+            section.classList.remove('active-section');
+        });
+        const activeSection = document.getElementById(sectionId);
+        if (activeSection) {
+            activeSection.classList.add('active-section');
+        }
+        navLinks.forEach(link => {
+            link.classList.remove('active');
+            if (link.dataset.section === sectionId) {
+                link.classList.add('active');
+            }
+        });
+    }
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const sectionId = this.dataset.section;
+            switchSection(sectionId);
+            document.getElementById(sectionId).scrollIntoView({ behavior: 'smooth' });
+        });
+    });
+
+    // 2. Данные для пересказа эпизодов
+    const episodeData = {
+        '1': {
+            title: 'Эпизод I: Скрытая угроза',
+            year: '1999',
+            timeline: '32 ДБЯ',
+            description: 'Джедаи Квай-Гон Джинн и Оби-Ван Кеноби прибывают на планету Набу для урегулирования конфликта. После неудачных переговоров им приходится бежать на Татуин, где они встречают 9-летнего раба Энакина Скайуокера. Квай-Гон чувствует в мальчике огромный потенциал Силы и забирает его на Корусант. Тем временем Торговая Федерация начинает вторжение на Набу. В финальной битве Квай-Гон погибает от рук Дарта Мола, и Оби-Ван становится рыцарем-джедаем, дав обещание обучать Энакина.',
+            facts: 'Первый фильм саги, снятый через 16 лет после "Возвращения джедая".',
+            characters: 'Квай-Гон Джинн, Оби-Ван Кеноби, Дарт Мол, Падме Амидала'
+        },
+        '2': {
+            title: 'Эпизод II: Атака клонов',
+            year: '2002',
+            timeline: '22 ДБЯ',
+            description: 'Прошло 10 лет. Назревает угроза отделения систем от Республики. На Падме Амидалу совершается покушение, и Энакин получает задание охранять её. Между ними вспыхивает запретная любовь. Тем временем Оби-Ван расследует тайну армии клонов на планете Камино. Выясняется, что за всем стоит тёмный лорд ситхов граф Дуку.',
+            facts: 'Первый фильм, полностью снятый на цифровую камеру.',
+            characters: 'Энакин Скайуокер, Падме Амидала, Оби-Ван Кеноби, Граф Дуку, Йода'
+        },
+        '3': {
+            title: 'Эпизод III: Месть ситхов',
+            year: '2005',
+            timeline: '19 ДБЯ',
+            description: 'Войны Клонов в самом разгаре. Энакин страдает от видений смерти Падме. Канцлер Палпатин, который на самом деле является ситхом Дартом Сидиусом, обещает Энакину спасти Падме, если тот перейдет на тёмную сторону. Энакин становится Дартом Вейдером. Палпатин отдаёт приказ 66. Оби-Ван побеждает Энакина на Мустафаре.',
+            facts: 'Самый мрачный фильм саги.',
+            characters: 'Энакин/Вейдер, Оби-Ван, Палпатин, Падме, Йода'
+        },
+        '4': {
+            title: 'Эпизод IV: Новая надежда',
+            year: '1977',
+            timeline: '0 ПБЯ',
+            description: 'Дроиды R2-D2 и C-3PO попадают на Татуин с чертежами Звезды Смерти. Люк Скайуокер получает сообщение от принцессы Леи и вместе с Оби-Ваном отправляется на её спасение. Они нанимают Хана Соло и Чубакку. Люк уничтожает Звезду Смерти, используя Силу.',
+            facts: 'Первый фильм саги, ставший культурным феноменом.',
+            characters: 'Люк, Лея, Хан, Дарт Вейдер, Оби-Ван, Чубакка'
+        },
+        '5': {
+            title: 'Эпизод V: Империя наносит ответный удар',
+            year: '1980',
+            timeline: '3 ПБЯ',
+            description: 'Империя атакует повстанцев на Хоте. Люк отправляется на Дагобу к Йоде за обучением. Хан и Лея попадают в ловушку Вейдера на Беспине. Вейдер говорит Люку: "Я твой отец".',
+            facts: 'Считается лучшим эпизодом саги.',
+            characters: 'Люк, Вейдер, Лея, Хан, Йода, Лэндо'
+        },
+        '6': {
+            title: 'Эпизод VI: Возвращение джедая',
+            year: '1983',
+            timeline: '4 ПБЯ',
+            description: 'Люк спасает Хана. Повстанцы атакуют вторую Звезду Смерти. Люк пытается вернуть отца на светлую сторону. Вейдер жертвует собой, убивая Палпатина.',
+            facts: 'Эвоки были придуманы для продажи игрушек.',
+            characters: 'Люк, Вейдер, Палпатин, Лея, Хан'
+        },
+        '7': {
+            title: 'Эпизод VII: Пробуждение силы',
+            year: '2015',
+            timeline: '34 ПБЯ',
+            description: 'Появляется Первый Орден. Штурмовик Финн и мусорщица Рей находят дроида BB-8 с картой к Люку. Хан Соло погибает от руки своего сына Кайло Рена.',
+            facts: 'Возвращение оригинальных актёров.',
+            characters: 'Рей, Финн, Кайло Рен, Хан, Лея'
+        },
+        '8': {
+            title: 'Эпизод VIII: Последние джедаи',
+            year: '2017',
+            timeline: '34 ПБЯ',
+            description: 'Рей обучается у Люка. Кайло Рен убивает Сноука. Люк жертвует собой, проецируя себя на Крэйт, и становится единым с Силой.',
+            facts: 'Самый спорный эпизод среди фанатов.',
+            characters: 'Рей, Люк, Кайло Рен, Лея, Сноук'
+        },
+        '9': {
+            title: 'Эпизод IX: Скайуокер. Восход',
+            year: '2019',
+            timeline: '35 ПБЯ',
+            description: 'Палпатин воскресает. Рей узнает, что она внучка Палпатина. Кайло Рен возвращается к свету. Рей побеждает Палпатина и называет себя Скайуокер.',
+            facts: 'Финал саги. Кэрри Фишер скончалась до съёмок.',
+            characters: 'Рей, Кайло Рен, Палпатин, Финн, По'
+        },
+        'clonewars': {
+            title: 'Войны Клонов',
+            year: '2008-2020',
+            timeline: '22-19 ДБЯ',
+            description: 'Анимационный сериал, рассказывающий о событиях между II и III эпизодами. Следит за приключениями Энакина, Оби-Вана, Падме, а также за судьбами клонов и джедаев во время войны. Сериал значительно расширяет вселенную, вводит персонажа Асоку Тано и показывает сложность военного конфликта.',
+            facts: 'Сериал получил множество наград и считается одним из лучших произведений по Звёздным Войнам.',
+            characters: 'Энакин Скайуокер, Оби-Ван Кеноби, Асока Тано, Капитан Рекс'
+        },
+        'mandalorian': {
+            title: 'Мандалорец',
+            year: '2019-2023',
+            timeline: '9 ПБЯ',
+            description: 'События разворачиваются после падения Империи. Одинокий мандалорец-охотник за головами, Дин Джарин, получает заказ на 50-летнего ребенка Грогу. Вместо того чтобы сдать его, он решает защищать малыша и ищет для него убежище. Сериал показывает последствия войны и становление Новой Республики.',
+            facts: 'Первый игровой сериал по Звёздным Войнам. Принёс популярность персонажу Грогу (Малышу Йоде).',
+            characters: 'Дин Джарин, Грогу, Кара Дюн, Мофф Гидеон'
+        }
+    };
+
+    // 3. Работа с модальным окном
+    const modal = document.getElementById('episodeModal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalSubtitle = document.getElementById('modalSubtitle');
+    const modalDescription = document.getElementById('modalDescription');
+    const modalInfo = document.getElementById('modalInfo');
+    const closeBtn = document.getElementById('closeModal');
+
+    function openModal(episodeKey) {
+        const data = episodeData[episodeKey];
+        if (!data) {
+            alert('Информация об этом эпизоде скоро появится!');
+            return;
+        }
+
+        modalTitle.textContent = data.title;
+        modalSubtitle.textContent = `Год: ${data.year} • ${data.timeline}`;
+        modalDescription.textContent = data.description;
+
+        modalInfo.innerHTML = `
+            <div class="modal-info-item">
+                <strong>Интересный факт:</strong>
+                <span>${data.facts}</span>
+            </div>
+            <div class="modal-info-item">
+                <strong>Ключевые персонажи:</strong>
+                <span>${data.characters}</span>
+            </div>
+        `;
+
+        modal.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeModalFn() {
+        modal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+    }
+
+    const timelineItems = document.querySelectorAll('.timeline-item');
+    timelineItems.forEach(item => {
+        item.addEventListener('click', function(e) {
+            e.stopPropagation();
+            const episodeKey = this.dataset.episode;
+            openModal(episodeKey);
+        });
+    });
+
+    closeBtn.addEventListener('click', closeModalFn);
+    window.addEventListener('click', function(e) {
+        if (e.target === modal) {
+            closeModalFn();
+        }
+    });
+
+    // 4. Кнопка "Показать ещё"
+    const showMoreBtn = document.getElementById('showMoreBtn');
+    const hiddenCards = document.querySelectorAll('.hidden-card');
+
+    if (showMoreBtn) {
+        showMoreBtn.addEventListener('click', function() {
+            hiddenCards.forEach(card => {
+                card.style.display = 'block';
+                card.style.animation = 'fadeInUp 0.8s ease-out';
+            });
+            this.style.display = 'none';
+
+            const message = document.createElement('p');
+            message.style.textAlign = 'center';
+            message.style.color = '#ffe81f';
+            message.style.marginTop = '20px';
+            message.innerHTML = '<i class="fas fa-check-circle"></i> Все персонажи загружены!';
+            this.parentNode.insertBefore(message, this.nextSibling);
+        });
+    }
+
+    // 5. Клик по логотипу
+    const logo = document.querySelector('.logo');
+    const facts = [
+        'Йода прожил 900 лет!',
+        'Чубакка ростом 2.28 метра',
+        'Звук светового меча - гул проектора и микрофон у телевизора',
+        'Дарт Вейдер никогда не говорил "Люк, я твой отец" в оригинальной версии. Правильно: "Нет, я твой отец"',
+        'Грогу того же вида, что и Йода, но его происхождение до сих пор неизвестно'
+    ];
+
+    if (logo) {
+        logo.addEventListener('click', function() {
+            alert('✨ Случайный факт: ' + facts[Math.floor(Math.random() * facts.length)]);
+        });
+    }
+
+    // 6. Чат-виджет
+    const toggleBtn = document.getElementById('chatToggleBtn');
+    const chatPanel = document.getElementById('chatPanel');
+    if(toggleBtn && chatPanel) {
+        toggleBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            chatPanel.classList.toggle('active');
+            if(chatPanel.classList.contains('active')) {
+                toggleBtn.style.animation = 'none';
+                setTimeout(() => toggleBtn.style.animation = '', 100);
+            }
+        });
+        document.addEventListener('click', function(event) {
+            const widget = document.getElementById('aiChatWidget');
+            if(widget && !widget.contains(event.target) && chatPanel.classList.contains('active')) {
+                chatPanel.classList.remove('active');
+            }
+        });
+        chatPanel.addEventListener('click', (e) => e.stopPropagation());
+    }
+})();
+</script>
+</body>
+</html>

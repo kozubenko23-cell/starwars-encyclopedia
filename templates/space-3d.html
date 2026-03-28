@@ -1,0 +1,758 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Галактическая Энциклопедия: Детализированные Миры Звёздных Войн</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&family=Space+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #03050b;
+            color: #e0e0e0;
+            overflow: hidden;
+            height: 100vh;
+            width: 100%;
+        }
+
+        #canvas-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+        }
+
+        .ui-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 10;
+            pointer-events: none;
+        }
+
+        header {
+            background: linear-gradient(135deg, rgba(0,0,0,0.85) 0%, rgba(26,31,47,0.75) 100%);
+            backdrop-filter: blur(12px);
+            border-bottom: 2px solid #ffe81f;
+            padding: 12px 0;
+            pointer-events: auto;
+            position: relative;
+            z-index: 20;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-family: 'Space Mono', monospace;
+            font-size: 1.6rem;
+            font-weight: 900;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+        }
+
+        .logo i {
+            animation: spinSlow 20s linear infinite;
+            color: #ffe81f;
+        }
+
+        .logo span {
+            color: #ffe81f;
+            text-shadow: 0 0 10px #ffdd00;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #e0e0e0;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1rem;
+            padding: 6px 12px;
+            border-radius: 5px;
+            transition: all 0.3s;
+            border-bottom: 2px solid transparent;
+            cursor: pointer;
+        }
+
+        nav a:hover {
+            color: #ffe81f;
+            border-bottom-color: #ffe81f;
+        }
+
+        .back-btn {
+            background: rgba(0,0,0,0.6);
+            border: 1px solid #ffe81f;
+            color: #ffe81f;
+            padding: 6px 18px;
+            border-radius: 40px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #ffe81f;
+            color: #000;
+            transform: scale(1.05);
+        }
+
+        .planet-tooltip {
+            position: absolute;
+            bottom: 30px;
+            left: 30px;
+            background: rgba(0, 0, 0, 0.92);
+            backdrop-filter: blur(16px);
+            border-left: 5px solid #ffe81f;
+            border-radius: 16px;
+            padding: 20px 30px;
+            max-width: 420px;
+            z-index: 30;
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+            opacity: 0;
+            transform: translateY(20px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.7);
+            border-radius: 16px;
+        }
+
+        .planet-tooltip.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .planet-tooltip h3 {
+            color: #ffe81f;
+            font-size: 1.8rem;
+            margin-bottom: 8px;
+            letter-spacing: 1px;
+        }
+
+        .planet-tooltip .climate {
+            display: inline-block;
+            background: #ffe81f20;
+            padding: 5px 14px;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            margin-bottom: 12px;
+            border: 1px solid #ffe81f;
+            color: #ffe81f;
+        }
+
+        .planet-tooltip p {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: #e0e0e0;
+            margin-top: 8px;
+        }
+
+        .planet-tooltip .region, .planet-tooltip .terrain {
+            font-size: 0.85rem;
+            color: #ffaa66;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .planet-tooltip .stats {
+            display: flex;
+            gap: 15px;
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(255,232,31,0.3);
+            font-size: 0.8rem;
+        }
+
+        .loading-info {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            background: rgba(0,0,0,0.6);
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.7rem;
+            z-index: 30;
+            pointer-events: none;
+            font-family: monospace;
+            color: #ffe81f;
+        }
+
+        @keyframes spinSlow {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        @media (max-width: 768px) {
+            .planet-tooltip {
+                bottom: 15px;
+                left: 15px;
+                right: 15px;
+                max-width: none;
+                padding: 12px 18px;
+            }
+            .planet-tooltip h3 { font-size: 1.3rem; }
+            .logo { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+    <div id="canvas-container"></div>
+
+    <div class="ui-overlay">
+        <header>
+            <div class="container header-content">
+                <div class="logo">
+                    <i class="fas fa-jedi"></i>
+                    <span>STAR</span> WARS <span>Детализированные Миры</span>
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="#" id="backToMainBtn" class="back-btn"><i class="fas fa-arrow-left"></i> На главную</a></li>
+                    </ul>
+                </nav>
+            </div>
+        </header>
+    </div>
+
+    <div id="planetTooltip" class="planet-tooltip">
+        <h3 id="tooltipName">Корусант</h3>
+        <div class="climate" id="tooltipClimate">Городской экополис</div>
+        <p id="tooltipDesc">Планета-город, сердце Галактической Республики и Империи.</p>
+        <div class="region" id="tooltipRegion"><i class="fas fa-map-marker-alt"></i> Центральные миры</div>
+        <div class="terrain" id="tooltipTerrain"><i class="fas fa-mountain"></i> Городские джунгли, 5000+ уровней</div>
+        <div class="stats" id="tooltipStats"></div>
+    </div>
+    <div class="loading-info">
+        <i class="fas fa-globe"></i> 16 детализированных планет | Корабли в гиперпространстве
+    </div>
+
+    <script type="importmap">
+        {
+            "imports": {
+                "three": "https://unpkg.com/three@0.128.0/build/three.module.js",
+                "three/addons/": "https://unpkg.com/three@0.128.0/examples/jsm/"
+            }
+        }
+    </script>
+
+    <script type="module">
+        import * as THREE from 'three';
+        import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+        import { CSS2DRenderer, CSS2DObject } from 'three/addons/renderers/CSS2DRenderer.js';
+
+        // --- Сцена ---
+        const container = document.getElementById('canvas-container');
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x03050b);
+        scene.fog = new THREE.FogExp2(0x03050b, 0.00015);
+
+        const camera = new THREE.PerspectiveCamera(45, window.innerWidth / window.innerHeight, 0.1, 200);
+        camera.position.set(10, 8, 22);
+        camera.lookAt(0, 0, 0);
+
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.shadowMap.enabled = true;
+        container.appendChild(renderer.domElement);
+
+        const labelRenderer = new CSS2DRenderer();
+        labelRenderer.setSize(window.innerWidth, window.innerHeight);
+        labelRenderer.domElement.style.position = 'absolute';
+        labelRenderer.domElement.style.top = '0px';
+        labelRenderer.domElement.style.left = '0px';
+        labelRenderer.domElement.style.pointerEvents = 'none';
+        labelRenderer.domElement.style.zIndex = '15';
+        container.appendChild(labelRenderer.domElement);
+
+        const controls = new OrbitControls(camera, renderer.domElement);
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.05;
+        controls.autoRotate = false;
+        controls.enableZoom = true;
+        controls.zoomSpeed = 1.0;
+        controls.rotateSpeed = 0.8;
+        controls.target.set(0, 0, 0);
+
+        // --- Звездный фон (улучшенный) ---
+        const starGeometry = new THREE.BufferGeometry();
+        const starCount = 5000;
+        const starPositions = new Float32Array(starCount * 3);
+        for (let i = 0; i < starCount; i++) {
+            starPositions[i*3] = (Math.random() - 0.5) * 900;
+            starPositions[i*3+1] = (Math.random() - 0.5) * 600;
+            starPositions[i*3+2] = (Math.random() - 0.5) * 250 - 100;
+        }
+        starGeometry.setAttribute('position', new THREE.BufferAttribute(starPositions, 3));
+        const starMaterial = new THREE.PointsMaterial({ color: 0xffffff, size: 0.18, transparent: true, opacity: 0.8 });
+        const stars = new THREE.Points(starGeometry, starMaterial);
+        scene.add(stars);
+
+        // Туманности
+        const nebulaGeometry = new THREE.BufferGeometry();
+        const nebulaCount = 1500;
+        const nebulaPos = [];
+        for (let i = 0; i < nebulaCount; i++) {
+            nebulaPos.push((Math.random() - 0.5) * 280);
+            nebulaPos.push((Math.random() - 0.5) * 200);
+            nebulaPos.push((Math.random() - 0.5) * 140 - 70);
+        }
+        nebulaGeometry.setAttribute('position', new THREE.BufferAttribute(new Float32Array(nebulaPos), 3));
+        const nebulaMat = new THREE.PointsMaterial({ color: 0x88aaff, size: 0.15, transparent: true, opacity: 0.25 });
+        const nebulae = new THREE.Points(nebulaGeometry, nebulaMat);
+        scene.add(nebulae);
+
+        // --- Освещение ---
+        const ambientLight = new THREE.AmbientLight(0x222222);
+        scene.add(ambientLight);
+
+        const mainLight = new THREE.DirectionalLight(0xfff5e0, 0.9);
+        mainLight.position.set(8, 12, 5);
+        mainLight.castShadow = true;
+        scene.add(mainLight);
+
+        const rimLight = new THREE.PointLight(0x4466cc, 0.5);
+        rimLight.position.set(-4, 3, -6);
+        scene.add(rimLight);
+
+        const warmFill = new THREE.PointLight(0xffaa66, 0.4);
+        warmFill.position.set(3, 2, 5);
+        scene.add(warmFill);
+
+        // Галактический центр
+        const galacticCore = new THREE.Mesh(
+            new THREE.SphereGeometry(0.85, 64, 64),
+            new THREE.MeshStandardMaterial({ color: 0xffaa66, emissive: 0xaa4422, emissiveIntensity: 0.6, metalness: 0.8 })
+        );
+        scene.add(galacticCore);
+
+        const coreHalo = new THREE.Mesh(
+            new THREE.SphereGeometry(1.2, 32, 32),
+            new THREE.MeshBasicMaterial({ color: 0xffaa77, transparent: true, opacity: 0.2 })
+        );
+        scene.add(coreHalo);
+
+        // --- Функция создания детализированных текстур для планет ---
+        function createPlanetTexture(baseColor, type, secondaryColor = null) {
+            const canvas = document.createElement('canvas');
+            canvas.width = 1024;
+            canvas.height = 1024;
+            const ctx = canvas.getContext('2d');
+
+            // Фоновый цвет
+            ctx.fillStyle = baseColor;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            if (type === 'desert') {
+                // Пустыня: кратеры и песчаные дюны
+                for (let i = 0; i < 800; i++) {
+                    ctx.fillStyle = `rgba(180, 140, 90, ${Math.random() * 0.5 + 0.2})`;
+                    const x = Math.random() * canvas.width;
+                    const y = Math.random() * canvas.height;
+                    const r = Math.random() * 15 + 3;
+                    ctx.beginPath();
+                    ctx.arc(x, y, r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                for (let i = 0; i < 200; i++) {
+                    ctx.fillStyle = `rgba(210, 170, 110, 0.7)`;
+                    const x = Math.random() * canvas.width;
+                    const y = Math.random() * canvas.height;
+                    const r = Math.random() * 25 + 5;
+                    ctx.beginPath();
+                    ctx.arc(x, y, r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            } else if (type === 'jungle') {
+                // Джунгли: зеленые пятна
+                for (let i = 0; i < 1200; i++) {
+                    ctx.fillStyle = `rgba(60, 120, 40, ${Math.random() * 0.6 + 0.2})`;
+                    const x = Math.random() * canvas.width;
+                    const y = Math.random() * canvas.height;
+                    const r = Math.random() * 20 + 5;
+                    ctx.beginPath();
+                    ctx.arc(x, y, r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                for (let i = 0; i < 400; i++) {
+                    ctx.fillStyle = `rgba(100, 180, 70, 0.5)`;
+                    const x = Math.random() * canvas.width;
+                    const y = Math.random() * canvas.height;
+                    const r = Math.random() * 12 + 3;
+                    ctx.beginPath();
+                    ctx.arc(x, y, r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            } else if (type === 'ice') {
+                // Ледяная: светлые пятна, трещины
+                ctx.fillStyle = '#c0e0ff';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < 600; i++) {
+                    ctx.fillStyle = `rgba(200, 220, 255, ${Math.random() * 0.8})`;
+                    const x = Math.random() * canvas.width;
+                    const y = Math.random() * canvas.height;
+                    const r = Math.random() * 18 + 4;
+                    ctx.beginPath();
+                    ctx.arc(x, y, r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                ctx.strokeStyle = '#aaccff';
+                ctx.lineWidth = 2;
+                for (let i = 0; i < 300; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(Math.random() * canvas.width, Math.random() * canvas.height);
+                    ctx.lineTo(Math.random() * canvas.width, Math.random() * canvas.height);
+                    ctx.stroke();
+                }
+            } else if (type === 'lava') {
+                // Лава: темная кора с красными прожилками
+                ctx.fillStyle = '#331100';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < 1000; i++) {
+                    ctx.fillStyle = `rgba(255, 80, 40, ${Math.random() * 0.8 + 0.2})`;
+                    const x = Math.random() * canvas.width;
+                    const y = Math.random() * canvas.height;
+                    const r = Math.random() * 12 + 2;
+                    ctx.beginPath();
+                    ctx.arc(x, y, r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                for (let i = 0; i < 200; i++) {
+                    ctx.fillStyle = `rgba(255, 160, 40, 0.9)`;
+                    const x = Math.random() * canvas.width;
+                    const y = Math.random() * canvas.height;
+                    const r = Math.random() * 8 + 2;
+                    ctx.beginPath();
+                    ctx.arc(x, y, r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            } else if (type === 'city') {
+                // Городской: линии и огни
+                ctx.fillStyle = '#4a5568';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                ctx.strokeStyle = '#ffe81f';
+                ctx.lineWidth = 2;
+                for (let i = 0; i < 400; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(Math.random() * canvas.width, Math.random() * canvas.height);
+                    ctx.lineTo(Math.random() * canvas.width, Math.random() * canvas.height);
+                    ctx.stroke();
+                }
+                for (let i = 0; i < 2000; i++) {
+                    ctx.fillStyle = `rgba(255, 232, 31, ${Math.random() * 0.6})`;
+                    const x = Math.random() * canvas.width;
+                    const y = Math.random() * canvas.height;
+                    ctx.fillRect(x, y, 2, 2);
+                }
+            } else if (type === 'ocean') {
+                // Океанический
+                ctx.fillStyle = '#2c5f8a';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+                for (let i = 0; i < 800; i++) {
+                    ctx.fillStyle = `rgba(70, 130, 200, ${Math.random() * 0.5})`;
+                    const x = Math.random() * canvas.width;
+                    const y = Math.random() * canvas.height;
+                    const r = Math.random() * 25 + 5;
+                    ctx.beginPath();
+                    ctx.arc(x, y, r, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            const texture = new THREE.CanvasTexture(canvas);
+            texture.wrapS = THREE.RepeatWrapping;
+            texture.wrapT = THREE.RepeatWrapping;
+            return texture;
+        }
+
+        // --- Планеты с детальными данными ---
+        const planetsData = [
+            { name: "Корусант", radius: 0.95, pos: { x: -1.5, y: 0.2, z: 3.0 }, color: "#9aa9bb", type: "city", climate: "Городской экополис", desc: "Планета-город, политическое сердце галактики. Тысячи уровней городских джунглей, храм джедаев и императорский дворец.", region: "Центральные миры", terrain: "Мегаполис, 5000+ уровней", stats: "Население: 1 трлн | Сенатский округ" },
+            { name: "Татуин", radius: 0.88, pos: { x: 4.5, y: -0.8, z: 2.2 }, color: "#d2b48c", type: "desert", climate: "Пустынный / Аридный", desc: "Мир двух солнц, ферм влаги и преступных синдикатов. Родина Энакина и Люка Скайуокеров.", region: "Внешнее Кольцо", terrain: "Песчаные дюны, каньоны", stats: "Две звезды: Тату I и II | Город Мос-Эйсли" },
+            { name: "Набу", radius: 0.9, pos: { x: -3.0, y: 1.5, z: 4.2 }, color: "#6aab9a", type: "jungle", climate: "Умеренный / Болотистый", desc: "Зелёная планета с королевскими дворцами, гунганами и живописными лугами. Родина Падме Амидалы.", region: "Среднее Кольцо", terrain: "Холмы, озёра, болота", stats: "Подводное королевство | Королева Падме" },
+            { name: "Кашиик", radius: 0.94, pos: { x: 5.2, y: -1.2, z: -2.0 }, color: "#3c9e3f", type: "jungle", climate: "Джунгли / Леса", desc: "Мир вуки, гигантские деревья-орро. Здесь Чубакка сражался за свободу своего народа.", region: "Сектор Т'раад", terrain: "Гигантские деревья, леса", stats: "Деревья высотой до 1 км | Космопорт Ккаа" },
+            { name: "Мустафар", radius: 0.8, pos: { x: 3.5, y: -1.8, z: -4.0 }, color: "#bd4a2c", type: "lava", climate: "Вулканический / Лава", desc: "Планета лавовых рек, место роковой дуэли Оби-Вана и Энакина Скайуокера.", region: "Внешнее Кольцо", terrain: "Лавовые реки, вулканы", stats: "Температура поверхности: 1200°C | Шахты" },
+            { name: "Хот", radius: 0.85, pos: { x: -4.0, y: -1.0, z: -4.5 }, color: "#afc8e0", type: "ice", climate: "Ледяной / Замерзший", desc: "Ледяная пустошь, база Повстанческого Альянса. Атака имперских AT-AT стала легендарной.", region: "Сектор Аноат", terrain: "Ледяные равнины, пещеры", stats: "Температура: -60°C | Таунтауны" },
+            { name: "Эндор", radius: 0.82, pos: { x: 6.2, y: 0.6, z: 2.5 }, color: "#5d8233", type: "jungle", climate: "Лесной", desc: "Лесная луна, дом эвоков. Решающая битва за Звезду Смерти привела к падению Империи.", region: "Сектор Модделл", terrain: "Дремучие леса", stats: "Эвоки | Вторая Звезда Смерти" },
+            { name: "Дагоба", radius: 0.78, pos: { x: -5.2, y: -1.4, z: 3.8 }, color: "#5c6e4a", type: "jungle", climate: "Болотистый / Мшистый", desc: "Таинственный болотный мир, где великий мастер Йода скрывался в изгнании после приказа 66.", region: "Сектор Сливи", terrain: "Болота, гниющие деревья", stats: "Тёмное место в Силе | Хижина Йоды" },
+            { name: "Беспин", radius: 0.86, pos: { x: 1.2, y: 2.2, z: -2.5 }, color: "#88aacc", type: "ocean", climate: "Газовый гигант", desc: "Облачный город Лэндо Калриссиана, добыча тибаны. Место знаменитой дуэли Вейдера и Люка.", region: "Сектор Аноат", terrain: "Газовый гигант, плавучий город", stats: "Добыча тибаны | Администратор Лэндо" },
+            { name: "Камино", radius: 0.81, pos: { x: -5.8, y: 1.8, z: -1.2 }, color: "#6b8e9c", type: "ocean", climate: "Океанический / Штормовой", desc: "Скрытая океаническая планета, где тайно создавалась армия клонов для Галактической Республики.", region: "Внешнее Кольцо", terrain: "Бесконечный океан", stats: "Города на сваях | Армия клонов" },
+            { name: "Мандалор", radius: 0.87, pos: { x: -3.8, y: -1.6, z: 5.5 }, color: "#9c8e6e", type: "desert", climate: "Пустынный / Полуарктический", desc: "Мир мандалорцев, покрытый кратерами после древних войн. Родина легендарных воинов в броне.", region: "Сектор Мандалор", terrain: "Пустоши, кратеры", stats: "Кузницы бескара | Дом Воина" },
+            { name: "Лотал", radius: 0.84, pos: { x: 2.5, y: -0.3, z: -5.2 }, color: "#7c9a6e", type: "jungle", climate: "Сельскохозяйственный", desc: "Планета, где вырос Эзра Бриджер. Символ восстания против Империи после освобождения.", region: "Сектор Лотал", terrain: "Равнины, города", stats: "Капитан Рекс | Призрачная эскадрилья" },
+            { name: "Джеонозис", radius: 0.89, pos: { x: 5.8, y: -1.9, z: 3.5 }, color: "#bc9a6c", type: "desert", climate: "Пустынный / Каменистый", desc: "Мир насекомоподобных джеонозианцев. Здесь начались Войны Клонов и создана первая Звезда Смерти.", region: "Внешнее Кольцо", terrain: "Пещерные комплексы", stats: "Королева Караина | Арена Петранаки" },
+            { name: "Алдераан", radius: 0.92, pos: { x: -2.2, y: 2.5, z: -1.0 }, color: "#aaccee", type: "city", climate: "Умеренный / Зелёный", desc: "Родина принцессы Леи, уничтожен Звездой Смерти. Ныне астероидное поле.", region: "Центральные миры", terrain: "Разрушен | Астероиды", stats: "Дом Органа | Жертва тирании" },
+            { name: "Скарриф", radius: 0.8, pos: { x: 6.8, y: 1.1, z: -2.8 }, color: "#bd8a5a", type: "desert", climate: "Пустынный / Осколочный", desc: "Планета-кладбище кораблей, место тайной Имперской обсерватории. Здесь найдены карты к Скайуокеру.", region: "Внешнее Кольцо", terrain: "Обломки звездолётов", stats: "Имперская обсерватория | Битва при Скаррифе" }
+        ];
+
+        const planets = [];
+
+        // Создание планет с текстурами и атмосферой
+        planetsData.forEach((data) => {
+            const texture = createPlanetTexture(data.color, data.type);
+            const material = new THREE.MeshStandardMaterial({
+                map: texture,
+                roughness: data.type === 'lava' ? 0.3 : 0.5,
+                metalness: data.type === 'city' ? 0.7 : 0.2,
+                emissive: data.type === 'lava' ? 0x441100 : 0x000000,
+                emissiveIntensity: data.type === 'lava' ? 0.25 : 0
+            });
+            const planet = new THREE.Mesh(new THREE.SphereGeometry(data.radius, 128, 128), material);
+            planet.position.set(data.pos.x, data.pos.y, data.pos.z);
+            planet.castShadow = true;
+            planet.receiveShadow = false;
+            planet.userData = {
+                name: data.name,
+                climate: data.climate,
+                description: data.desc,
+                region: data.region,
+                terrain: data.terrain,
+                stats: data.stats
+            };
+            scene.add(planet);
+
+            // Атмосферное свечение
+            const atmosMat = new THREE.MeshPhongMaterial({ color: data.type === 'lava' ? 0xff4422 : 0x88aaff, transparent: true, opacity: 0.12 });
+            const atmosphere = new THREE.Mesh(new THREE.SphereGeometry(data.radius + 0.05, 64, 64), atmosMat);
+            scene.add(atmosphere);
+
+            // CSS2D метка
+            const div = document.createElement('div');
+            div.textContent = data.name;
+            div.style.color = '#ffe81f';
+            div.style.fontSize = '16px';
+            div.style.fontWeight = 'bold';
+            div.style.textShadow = '0 0 8px black';
+            div.style.backgroundColor = 'rgba(0,0,0,0.7)';
+            div.style.padding = '4px 14px';
+            div.style.borderRadius = '30px';
+            div.style.border = '1px solid #ffe81f';
+            div.style.backdropFilter = 'blur(5px)';
+            div.style.fontFamily = 'Roboto, sans-serif';
+            div.style.whiteSpace = 'nowrap';
+            const label = new CSS2DObject(div);
+            label.position.copy(planet.position);
+            label.position.y += data.radius + 0.5;
+            scene.add(label);
+
+            // Кольца для некоторых планет (Беспин, Корусант?)
+            if (data.name === "Беспин") {
+                const ringGeo = new THREE.TorusGeometry(data.radius + 0.15, 0.08, 64, 200);
+                const ringMat = new THREE.MeshStandardMaterial({ color: 0x88aacc, emissive: 0x446688, transparent: true, opacity: 0.6 });
+                const ring = new THREE.Mesh(ringGeo, ringMat);
+                ring.rotation.x = Math.PI / 2.5;
+                ring.rotation.z = 0.3;
+                scene.add(ring);
+                planet.userData.ring = ring;
+            }
+
+            planets.push({
+                mesh: planet,
+                atmosphere: atmosphere,
+                label: label,
+                data: data,
+                pos: new THREE.Vector3(data.pos.x, data.pos.y, data.pos.z)
+            });
+        });
+
+        // --- Корабли между планетами (улучшенные) ---
+        function createAdvancedShip(color, size = 0.22) {
+            const group = new THREE.Group();
+            const bodyGeo = new THREE.CylinderGeometry(0.22, 0.32, 0.6, 12);
+            const bodyMat = new THREE.MeshStandardMaterial({ color: color, metalness: 0.8, roughness: 0.2 });
+            const body = new THREE.Mesh(bodyGeo, bodyMat);
+            body.rotation.x = Math.PI / 2;
+            group.add(body);
+
+            const wingGeo = new THREE.BoxGeometry(0.7, 0.08, 0.2);
+            const wingMat = new THREE.MeshStandardMaterial({ color: 0xccccdd, metalness: 0.7 });
+            const wings = new THREE.Mesh(wingGeo, wingMat);
+            wings.position.set(0, 0.13, 0);
+            group.add(wings);
+
+            const noseGeo = new THREE.ConeGeometry(0.19, 0.38, 8);
+            const noseMat = new THREE.MeshStandardMaterial({ color: 0xffcc88 });
+            const nose = new THREE.Mesh(noseGeo, noseMat);
+            nose.position.set(0, 0, 0.48);
+            group.add(nose);
+
+            const engineMat = new THREE.MeshStandardMaterial({ color: 0xaa8866, emissive: 0xff6600, emissiveIntensity: 0.7 });
+            const engineL = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.2, 6), engineMat);
+            engineL.position.set(-0.24, -0.05, -0.32);
+            const engineR = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 0.2, 6), engineMat);
+            engineR.position.set(0.24, -0.05, -0.32);
+            group.add(engineL);
+            group.add(engineR);
+
+            group.scale.setScalar(size);
+            return group;
+        }
+
+        const shipColors = [0xdd3333, 0x33dd88, 0x33aaff, 0xffdd44, 0xaa66ff, 0xff8844, 0x44ffaa, 0xff66cc];
+        const ships = [];
+        const shipCount = 14;
+
+        for (let i = 0; i < shipCount; i++) {
+            const shipGroup = createAdvancedShip(shipColors[i % shipColors.length], 0.2 + Math.random() * 0.05);
+            scene.add(shipGroup);
+            const startIdx = Math.floor(Math.random() * planets.length);
+            let endIdx = Math.floor(Math.random() * planets.length);
+            while (endIdx === startIdx) endIdx = (endIdx + 1) % planets.length;
+            ships.push({
+                group: shipGroup,
+                startPlanetIdx: startIdx,
+                endPlanetIdx: endIdx,
+                progress: Math.random(),
+                speedFactor: 0.002 + Math.random() * 0.003,
+                waitTime: 0
+            });
+        }
+
+        function updateShips(deltaTime) {
+            for (let ship of ships) {
+                if (ship.waitTime > 0) {
+                    ship.waitTime -= deltaTime;
+                    continue;
+                }
+                ship.progress += ship.speedFactor * deltaTime * 30;
+                if (ship.progress >= 1.0) {
+                    ship.progress = 0;
+                    const currentEnd = ship.endPlanetIdx;
+                    let newStart = currentEnd;
+                    let newEnd = Math.floor(Math.random() * planets.length);
+                    while (newEnd === newStart) newEnd = (newEnd + 1) % planets.length;
+                    ship.startPlanetIdx = newStart;
+                    ship.endPlanetIdx = newEnd;
+                    ship.waitTime = 0.7;
+                }
+                const startPlanet = planets[ship.startPlanetIdx];
+                const endPlanet = planets[ship.endPlanetIdx];
+                if (!startPlanet || !endPlanet) continue;
+                const startPos = startPlanet.pos;
+                const endPos = endPlanet.pos;
+                const t = ship.progress;
+                const newX = startPos.x * (1 - t) + endPos.x * t;
+                const newY = startPos.y * (1 - t) + endPos.y * t + Math.sin(t * Math.PI) * 0.6;
+                const newZ = startPos.z * (1 - t) + endPos.z * t;
+                ship.group.position.set(newX, newY, newZ);
+                const dx = endPos.x - startPos.x;
+                const dz = endPos.z - startPos.z;
+                ship.group.rotation.y = Math.atan2(dz, dx);
+                ship.group.rotation.z = Math.sin(Date.now() * 0.012 + ship.progress * 15) * 0.1;
+            }
+        }
+
+        // --- Raycaster для взаимодействия ---
+        const raycaster = new THREE.Raycaster();
+        const mouse = new THREE.Vector2();
+        const tooltip = document.getElementById('planetTooltip');
+        const tooltipName = document.getElementById('tooltipName');
+        const tooltipClimate = document.getElementById('tooltipClimate');
+        const tooltipDesc = document.getElementById('tooltipDesc');
+        const tooltipRegion = document.getElementById('tooltipRegion');
+        const tooltipTerrain = document.getElementById('tooltipTerrain');
+        const tooltipStats = document.getElementById('tooltipStats');
+
+        let currentHoverPlanet = null;
+
+        function onMouseMove(event) {
+            mouse.x = (event.clientX / renderer.domElement.clientWidth) * 2 - 1;
+            mouse.y = -(event.clientY / renderer.domElement.clientHeight) * 2 + 1;
+            raycaster.setFromCamera(mouse, camera);
+            const planetMeshes = planets.map(p => p.mesh);
+            const intersects = raycaster.intersectObjects(planetMeshes);
+            if (intersects.length > 0) {
+                const hit = intersects[0].object;
+                if (currentHoverPlanet !== hit) {
+                    currentHoverPlanet = hit;
+                    const data = hit.userData;
+                    tooltipName.textContent = data.name;
+                    tooltipClimate.textContent = data.climate;
+                    tooltipDesc.textContent = data.description;
+                    tooltipRegion.innerHTML = `<i class="fas fa-map-marker-alt"></i> ${data.region}`;
+                    tooltipTerrain.innerHTML = `<i class="fas fa-mountain"></i> ${data.terrain}`;
+                    tooltipStats.innerHTML = `<i class="fas fa-chart-line"></i> ${data.stats}`;
+                    tooltip.classList.add('visible');
+                }
+            } else {
+                if (currentHoverPlanet !== null) {
+                    currentHoverPlanet = null;
+                    tooltip.classList.remove('visible');
+                }
+            }
+        }
+
+        window.addEventListener('mousemove', onMouseMove, false);
+
+        // --- Анимация ---
+        let lastTime = performance.now();
+
+        function animate() {
+            const now = performance.now();
+            let delta = Math.min(0.033, (now - lastTime) / 1000);
+            lastTime = now;
+
+            planets.forEach(planet => {
+                planet.mesh.rotation.y += 0.005;
+                planet.atmosphere.rotation.y += 0.003;
+                planet.label.position.y = planet.mesh.position.y + planet.data.radius + 0.5 + Math.sin(Date.now() * 0.002) * 0.04;
+                if (planet.data.ring) planet.data.ring.rotation.z += 0.008;
+            });
+
+            updateShips(delta);
+            stars.rotation.y += 0.0002;
+            nebulae.rotation.y -= 0.00015;
+            galacticCore.rotation.y += 0.003;
+            coreHalo.rotation.y -= 0.002;
+            const pulse = 0.5 + Math.sin(Date.now() * 0.003) * 0.2;
+            galacticCore.material.emissiveIntensity = pulse;
+            coreHalo.material.opacity = 0.15 + Math.sin(Date.now() * 0.004) * 0.1;
+
+            controls.update();
+            renderer.render(scene, camera);
+            labelRenderer.render(scene, camera);
+            requestAnimationFrame(animate);
+        }
+
+        animate();
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+            labelRenderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        document.getElementById('backToMainBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            window.location.href = '/';
+        });
+    </script>
+</body>
+</html>
